@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12150f">
+  <meta name="robots" content="noindex">
+  <title>پنل استاد | کیوکوشین شهید هریری</title>
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<main class="page">
+  <div class="wrap wrap--narrow">
+
+    <div id="gate" hidden></div>
+
+    <div id="protected" hidden>
+      <h2 class="section-title">👨‍🏫 پنل استاد</h2>
+      <p class="section-sub" id="todayLine"></p>
+
+      <div class="card">
+        <div class="stats" id="panelStats"></div>
+      </div>
+
+      <div class="belt-list mt">
+        <a class="belt-link" href="attendance.html" style="--c:#3ea76a">
+          <span class="dot" aria-hidden="true"></span>
+          <span>حضور و غیاب جلسه</span>
+          <span class="meta">ثبت و کپی گزارش</span>
+          <span class="arw" aria-hidden="true">‹</span>
+        </a>
+        <a class="belt-link" href="page_beme.html" style="--c:#a8d5ba">
+          <span class="dot" aria-hidden="true"></span>
+          <span>وضعیت بیمه و شهریه</span>
+          <span class="meta">مشاهده جدول</span>
+          <span class="arw" aria-hidden="true">‹</span>
+        </a>
+        <a class="belt-link" href="admin.html" style="--c:#e0a83c">
+          <span class="dot" aria-hidden="true"></span>
+          <span>پنل مدیر</span>
+          <span class="meta">ویرایش اطلاعات هنرجویان</span>
+          <span class="arw" aria-hidden="true">‹</span>
+        </a>
+        <a class="belt-link" href="video_kata.html" style="--c:#7cc49a">
+          <span class="dot" aria-hidden="true"></span>
+          <span>ویدیو کاتاها</span>
+          <span class="meta">آموزش‌ها</span>
+          <span class="arw" aria-hidden="true">‹</span>
+        </a>
+      </div>
+
+      <div class="card mt">
+        <p class="hint" style="margin:0">
+          ✅ با موفقیت وارد شدید. ورود شما تا ۳ ساعت یا بستن مرورگر معتبر است.
+        </p>
+      </div>
+
+      <button class="btn btn--danger btn--block mt" id="logoutBtn" type="button">🚪 خروج از حساب</button>
+    </div>
+
+  </div>
+</main>
+
+<script src="data/students.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+(function () {
+  var C = window.GymCore, S = window.GymStore;
+  window.GymAuth.guard({
+    title: 'ورود استاد',
+    onPass: function () {
+      document.getElementById('todayLine').textContent = C.prettyToday();
+      var st = S.stats();
+      document.getElementById('panelStats').innerHTML = [
+        { n: st.total, l: 'هنرجو', c: '' },
+        { n: st.expired, l: 'بیمه منقضی', c: 'stat--bad' },
+        { n: st.unpaid, l: 'شهریه بدهکار', c: 'stat--bad' }
+      ].map(function (x) {
+        return '<div class="stat ' + x.c + '"><div class="stat__n num">' +
+               C.toFaDigits(x.n) + '</div><div class="stat__l">' + x.l + '</div></div>';
+      }).join('');
+      window.GymAuth.wireLogout('#logoutBtn');
+    }
+  });
+})();
+</script>
+</body>
+</html>

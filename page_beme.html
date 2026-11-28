@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12150f">
+  <meta name="description" content="وضعیت بیمه و شهریه هنرجویان باشگاه کیوکوشین شهید هریری">
+  <title>بیمه و شهریه هنرجویان | کیوکوشین شهید هریری</title>
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<main class="page">
+  <div class="wrap wrap--wide">
+
+    <h2 class="section-title">🛡️ وضعیت بیمه و شهریه هنرجویان</h2>
+    <p class="section-sub" id="updatedLine"></p>
+
+    <div class="stats" id="stats" aria-live="polite"></div>
+
+    <div class="toolbar">
+      <input class="input" id="search" type="search" placeholder="🔍 جستجوی نام هنرجو…"
+             aria-label="جستجوی نام هنرجو">
+      <select class="select" id="filterIns" aria-label="فیلتر وضعیت بیمه">
+        <option value="">بیمه: همه</option>
+        <option value="ok">معتبر</option>
+        <option value="soon">نزدیک اتمام</option>
+        <option value="expired">منقضی شده</option>
+        <option value="none">ثبت نشده</option>
+      </select>
+      <select class="select" id="filterFee" aria-label="فیلتر وضعیت شهریه">
+        <option value="">شهریه: همه</option>
+        <option value="paid">پرداخت شده</option>
+        <option value="unpaid">پرداخت نشده</option>
+      </select>
+      <select class="select" id="sortSel" aria-label="ترتیب نمایش">
+        <option value="name">ترتیب: نام</option>
+        <option value="ins">ترتیب: نزدیک‌ترین انقضای بیمه</option>
+      </select>
+      <button class="btn btn--ghost btn--sm" id="clearBtn" type="button">پاک کردن فیلترها</button>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table class="data" id="tbl">
+          <caption class="sr-only">جدول وضعیت بیمه و شهریه هنرجویان</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col"><button class="sort-h" data-sort="name" type="button">نام و نام خانوادگی</button></th>
+              <th scope="col"><button class="sort-h" data-sort="ins" type="button">اعتبار بیمه</button></th>
+              <th scope="col">وضعیت بیمه</th>
+              <th scope="col">شهریه</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="emptyBox">
+        <span class="ico" aria-hidden="true">🔍</span>
+        هنرجویی با این شرایط پیدا نشد.
+      </div>
+    </div>
+
+    <div class="btn-row mt" style="justify-content:center">
+      <button class="btn btn--sm" id="printBtn" type="button">🖨️ چاپ / ذخیره PDF</button>
+      <button class="btn btn--sm" id="copyBtn" type="button">📋 کپی گزارش متنی</button>
+    </div>
+
+    <div class="card mt-lg">
+      <h3 style="margin:0 0 10px;font-size:1rem;color:var(--accent)">راهنمای رنگ‌ها</h3>
+      <div class="pill-grid">
+        <div class="pill"><span class="badge badge--ok">معتبر</span> بیشتر از ۳۰ روز اعتبار دارد</div>
+        <div class="pill"><span class="badge badge--warn">نزدیک اتمام</span> ۳۰ روز یا کمتر مانده</div>
+        <div class="pill"><span class="badge badge--bad">منقضی</span> تاریخ گذشته — نیاز به تمدید</div>
+        <div class="pill"><span class="badge badge--mute">ثبت نشده</span> تاریخی وارد نشده است</div>
+      </div>
+      <p class="hint">
+        برای ویرایش این اطلاعات به <a href="admin.html" style="color:var(--accent)">پنل مدیر</a> بروید.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<script src="data/students.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/page-beme.js"></script>
+</body>
+</html>

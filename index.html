@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12150f">
+  <meta name="description" content="سایت رسمی باشگاه کیوکوشین شهید هریری — زیر نظر شیهان رستمی. وضعیت بیمه و شهریه هنرجویان، ویدیو کاتاها و حضور و غیاب.">
+  <title>باشگاه کیوکوشین شهید هریری</title>
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<main class="page">
+  <section class="hero">
+    <div class="hero__logo">
+      <img src="icon.png" alt="لوگوی باشگاه کیوکوشین شهید هریری" width="148" height="148">
+    </div>
+    <h1>باشگاه کیوکوشین</h1>
+    <h2>شهید هریری</h2>
+    <p class="chip"><span aria-hidden="true">🥋</span> شیهان رستمی</p>
+  </section>
+
+  <div class="wrap">
+    <nav class="quick-grid" aria-label="دسترسی سریع">
+      <a class="tile" href="page_beme.html">
+        <span class="tile__ico" aria-hidden="true">🛡️</span>
+        <span class="tile__t">بیمه و شهریه</span>
+        <span class="tile__d">وضعیت بیمه و پرداخت شهریه هنرجویان</span>
+      </a>
+      <a class="tile" href="video_kata.html">
+        <span class="tile__ico" aria-hidden="true">🎥</span>
+        <span class="tile__t">ویدیو کاتاها</span>
+        <span class="tile__d">آموزش کاتا به ترتیب کمربند</span>
+      </a>
+      <a class="tile" href="pape_kyokoshin_chest.html">
+        <span class="tile__ico" aria-hidden="true">🥋</span>
+        <span class="tile__t">کیوکوشین چیست؟</span>
+        <span class="tile__d">آشنایی با سبک، فلسفه و مزایا</span>
+      </a>
+      <a class="tile" href="tel:09016027369">
+        <span class="tile__ico" aria-hidden="true">📞</span>
+        <span class="tile__t">تماس با کمک مربی</span>
+        <span class="tile__d">۰۹۰۱۶۰۲۷۳۶۹</span>
+      </a>
+      <a class="tile" href="panel_teacher.html">
+        <span class="tile__ico" aria-hidden="true">👨‍🏫</span>
+        <span class="tile__t">پنل استاد</span>
+        <span class="tile__d">حضور و غیاب و گزارش جلسه</span>
+      </a>
+      <a class="tile" href="admin.html">
+        <span class="tile__ico" aria-hidden="true">⚙️</span>
+        <span class="tile__t">پنل مدیر</span>
+        <span class="tile__d">ویرایش بیمه، شهریه و افزودن هنرجو</span>
+      </a>
+    </nav>
+
+    <section class="card mt-lg" aria-labelledby="statsTitle">
+      <h2 class="section-title" id="statsTitle" style="font-size:1.15rem">📊 یک نگاه کلی</h2>
+      <div class="stats" id="homeStats" aria-live="polite">
+        <div class="stat"><div class="stat__n num">—</div><div class="stat__l">در حال بارگذاری</div></div>
+      </div>
+      <p class="hint center" id="homeDate"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title" style="font-size:1.15rem">🕐 ساعات تمرین</h2>
+      <div class="pill-grid">
+        <div class="pill"><span aria-hidden="true">🥋</span> شنبه و دوشنبه — رده نوجوانان</div>
+        <div class="pill"><span aria-hidden="true">🥋</span> سه‌شنبه و پنجشنبه — رده بزرگسالان</div>
+      </div>
+      <p class="hint center mt">برای هماهنگی دقیق ساعت‌ها با کمک مربی تماس بگیرید.</p>
+    </section>
+
+    <p class="center mt-lg" style="color:var(--text-mute);font-size:.85rem">
+      برای دیدن بخش‌های دیگر از منوی بالا سمت راست استفاده کنید.
+    </p>
+  </div>
+</main>
+
+<script src="data/students.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+(function () {
+  var C = window.GymCore, S = window.GymStore;
+  var host = document.getElementById('homeStats');
+  var st = S.stats();
+  var cells = [
+    { n: st.total,   l: 'کل هنرجویان', c: '' },
+    { n: st.paid,    l: 'شهریه پرداخت‌شده', c: 'stat--ok' },
+    { n: st.unpaid,  l: 'شهریه پرداخت‌نشده', c: 'stat--bad' },
+    { n: st.expired + st.soon, l: 'بیمه نیازمند تمدید', c: 'stat--warn' }
+  ];
+  host.innerHTML = cells.map(function (x) {
+    return '<div class="stat ' + x.c + '"><div class="stat__n num">' +
+           C.toFaDigits(x.n) + '</div><div class="stat__l">' + x.l + '</div></div>';
+  }).join('');
+  document.getElementById('homeDate').textContent = 'امروز: ' + C.prettyToday();
+})();
+</script>
+</body>
+</html>

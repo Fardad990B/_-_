@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12150f">
+  <meta name="robots" content="noindex">
+  <title>پنل مدیر | کیوکوشین شهید هریری</title>
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<main class="page">
+  <div class="wrap">
+
+    <div id="gate" hidden></div>
+
+    <div id="protected" hidden>
+      <h2 class="section-title">⚙️ پنل مدیر</h2>
+      <p class="section-sub" id="todayLine"></p>
+
+      <div class="stats" id="admStats" aria-live="polite"></div>
+
+      <div class="tabs" role="tablist" aria-label="بخش‌های پنل مدیر">
+        <button role="tab" id="tab-list"   aria-selected="true"  aria-controls="pane-list"   type="button">👥 هنرجویان</button>
+        <button role="tab" id="tab-add"    aria-selected="false" aria-controls="pane-add"    type="button">➕ افزودن هنرجو</button>
+        <button role="tab" id="tab-data"   aria-selected="false" aria-controls="pane-data"   type="button">💾 ذخیره در گیت‌هاب</button>
+        <button role="tab" id="tab-set"    aria-selected="false" aria-controls="pane-set"    type="button">🔑 تنظیمات</button>
+      </div>
+
+      <!-- ====================== هنرجویان ====================== -->
+      <section class="tab-panel" id="pane-list" role="tabpanel" aria-labelledby="tab-list">
+        <div class="alert alert--info" id="localWarn" style="margin-bottom:16px">
+          تغییرات ابتدا در همین مرورگر ذخیره می‌شود. برای اینکه برای <strong>همه</strong> ثبت شود،
+          بعد از ویرایش به تب «ذخیره در گیت‌هاب» بروید.
+        </div>
+
+        <div class="toolbar">
+          <input class="input" id="admSearch" type="search" placeholder="🔍 جستجوی هنرجو…"
+                 aria-label="جستجوی هنرجو">
+          <select class="select" id="admFilter" aria-label="فیلتر">
+            <option value="">همه</option>
+            <option value="expired">بیمه منقضی</option>
+            <option value="soon">بیمه نزدیک اتمام</option>
+            <option value="none">بیمه ثبت نشده</option>
+            <option value="unpaid">شهریه بدهکار</option>
+          </select>
+        </div>
+
+        <div id="admList"></div>
+      </section>
+
+      <!-- ====================== افزودن ====================== -->
+      <section class="tab-panel" id="pane-add" role="tabpanel" aria-labelledby="tab-add" hidden>
+        <div class="card card--pad-lg">
+          <h3 style="margin:0 0 16px;font-size:1.05rem;color:var(--accent)">➕ افزودن هنرجوی جدید</h3>
+          <form id="addForm" autocomplete="off" novalidate>
+            <div class="adm-row__grid">
+              <div class="field">
+                <label class="label" for="nFirst">نام *</label>
+                <input class="input" id="nFirst" type="text" placeholder="مثلاً علی" required>
+              </div>
+              <div class="field">
+                <label class="label" for="nLast">نام خانوادگی *</label>
+                <input class="input" id="nLast" type="text" placeholder="مثلاً کریمی" required>
+              </div>
+              <div class="field">
+                <label class="label" for="nIns">تاریخ اعتبار بیمه</label>
+                <input class="input num" id="nIns" type="text" inputmode="numeric"
+                       maxlength="10" placeholder="1406/05/29">
+              </div>
+              <div class="field">
+                <label class="label" for="nFee">وضعیت شهریه</label>
+                <select class="select" id="nFee">
+                  <option value="1">پرداخت شده ✓</option>
+                  <option value="0" selected>پرداخت نشده ✕</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="nNote">یادداشت (اختیاری)</label>
+              <input class="input" id="nNote" type="text" placeholder="مثلاً کمربند زرد">
+            </div>
+            <p class="hint">تاریخ بیمه را خالی بگذارید تا «ثبت نشده» بماند. قالب: سال/ماه/روز</p>
+            <button class="btn btn--primary btn--block btn--lg mt-sm" type="submit">افزودن به لیست</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ====================== داده ====================== -->
+      <section class="tab-panel" id="pane-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+        <div class="card card--pad-lg">
+          <h3 style="margin:0 0 10px;font-size:1.05rem;color:var(--accent)">💾 ثبت دائمی تغییرات در گیت‌هاب</h3>
+          <p class="hint" style="font-size:.84rem">
+            این سایت روی گیت‌هاب اجرا می‌شود و پایگاه‌داده ندارد، پس تغییرات خودکار برای همه ذخیره نمی‌شود.
+            مراحل زیر را یک بار انجام دهید:
+          </p>
+          <ol style="color:var(--text-dim);font-size:.86rem;padding-right:20px;line-height:2.1">
+            <li>دکمه <strong>دانلود فایل داده</strong> را بزنید (فایل <span class="num">students.js</span> دانلود می‌شود).</li>
+            <li>در گیت‌هاب وارد پوشه <span class="num">data</span> شوید و فایل <span class="num">students.js</span> را باز کنید.</li>
+            <li>روی آیکون مداد (✏️ Edit) بزنید، همه متن را پاک کنید و متن فایل دانلودی را جایگزین کنید.</li>
+            <li>پایین صفحه <strong>Commit changes</strong> را بزنید. تمام ✅</li>
+          </ol>
+          <div class="btn-row mt">
+            <button class="btn btn--primary" id="dlSeed" type="button">⬇️ دانلود فایل داده (students.js)</button>
+            <button class="btn" id="copySeed" type="button">📋 کپی متن فایل</button>
+            <button class="btn btn--sm" id="dlJson" type="button">⬇️ پشتیبان JSON</button>
+          </div>
+
+          <hr class="rule">
+
+          <h3 style="margin:0 0 10px;font-size:1rem;color:var(--accent)">📂 بازگردانی از پشتیبان</h3>
+          <div class="field">
+            <label class="label" for="impText">متن JSON پشتیبان را اینجا بچسبانید</label>
+            <textarea class="textarea" id="impText" dir="ltr" placeholder='{"students":[ ... ]}'></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="impBtn" type="button">بازگردانی</button>
+            <button class="btn btn--danger" id="resetBtn" type="button">♻️ بازگشت به داده اصلی فایل</button>
+          </div>
+          <p class="hint">
+            «بازگشت به داده اصلی» تغییرات محلی این مرورگر را پاک می‌کند و به اطلاعات داخل
+            <span class="num">data/students.js</span> برمی‌گردد.
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================== تنظیمات ====================== -->
+      <section class="tab-panel" id="pane-set" role="tabpanel" aria-labelledby="tab-set" hidden>
+        <div class="card card--pad-lg">
+          <h3 style="margin:0 0 14px;font-size:1.05rem;color:var(--accent)">🔑 تغییر رمز عبور</h3>
+          <form id="pwForm" autocomplete="off" novalidate>
+            <div class="field">
+              <label class="label" for="pwOld">رمز فعلی</label>
+              <input class="input" id="pwOld" type="password" autocomplete="current-password">
+            </div>
+            <div class="adm-row__grid">
+              <div class="field">
+                <label class="label" for="pwNew">رمز جدید</label>
+                <input class="input" id="pwNew" type="password" autocomplete="new-password">
+              </div>
+              <div class="field">
+                <label class="label" for="pwNew2">تکرار رمز جدید</label>
+                <input class="input" id="pwNew2" type="password" autocomplete="new-password">
+              </div>
+            </div>
+            <button class="btn btn--primary btn--block" type="submit">ثبت رمز جدید</button>
+            <p class="alert hidden" id="pwMsg" role="alert"></p>
+          </form>
+          <p class="hint" id="pwState"></p>
+          <div class="btn-row mt-sm">
+            <button class="btn btn--sm btn--danger" id="pwReset" type="button">بازگشت به رمز پیش‌فرض</button>
+          </div>
+
+          <hr class="rule">
+
+          <div class="alert alert--info" style="text-align:right;font-weight:400">
+            <strong>نکته امنیتی:</strong> چون سایت ایستا است و سروری ندارد، این رمز فقط جلوی
+            دسترسی معمولی را می‌گیرد. کسی که کد صفحه را بررسی کند می‌تواند دورش بزند،
+            پس اطلاعات خیلی حساس (مثل شماره کارت و کد ملی) را در سایت نگذارید.
+          </div>
+          <p class="hint">
+            رمز جدید فقط در همین مرورگر ذخیره می‌شود. برای اینکه رمز روی گیت‌هاب هم عوض شود،
+            هش زیر را در فایل <span class="num">assets/js/auth.js</span> جای مقدار
+            <span class="num">DEFAULT_HASH</span> بگذارید:
+          </p>
+          <div class="field">
+            <input class="input num" id="hashOut" dir="ltr" readonly value="—">
+          </div>
+          <button class="btn btn--sm" id="copyHash" type="button">📋 کپی هش</button>
+        </div>
+      </section>
+
+      <div class="btn-row mt-lg">
+        <a class="btn btn--ghost" href="page_beme.html">👁️ دیدن جدول عمومی</a>
+        <a class="btn btn--ghost" href="panel_teacher.html">‹ پنل استاد</a>
+        <button class="btn btn--danger" id="logoutBtn" type="button">🚪 خروج</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="data/students.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

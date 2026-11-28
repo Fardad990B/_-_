@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12150f">
+  <meta name="robots" content="noindex">
+  <title>حضور و غیاب | کیوکوشین شهید هریری</title>
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<main class="page">
+  <div class="wrap wrap--mid">
+
+    <div id="gate" hidden></div>
+
+    <div id="protected" hidden>
+      <h2 class="section-title">📋 حضور و غیاب جلسه</h2>
+      <p class="section-sub" id="todayLine"></p>
+
+      <div class="card">
+        <div class="field">
+          <label class="label" for="sessionDate">تاریخ جلسه</label>
+          <input class="input num" id="sessionDate" type="text" inputmode="numeric"
+                 maxlength="10" placeholder="1405/09/07" autocomplete="off">
+          <p class="hint">قالب تاریخ: سال/ماه/روز — مثلاً <span class="num">1405/09/07</span>.
+            دکمه «امروز» تاریخ را خودکار پر می‌کند.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--sm" id="todayBtn" type="button">📅 امروز</button>
+          <button class="btn btn--sm" id="allPresent" type="button">✅ همه حاضر</button>
+          <button class="btn btn--sm" id="clearAll" type="button">♻️ پاک کردن</button>
+        </div>
+      </div>
+
+      <div class="stats mt" id="attStats" aria-live="polite"></div>
+
+      <div class="att-list mt" id="studentsList"></div>
+
+      <div class="card mt">
+        <div class="field">
+          <label class="label" for="sessionNote">یادداشت جلسه (اختیاری)</label>
+          <textarea class="textarea" id="sessionNote"
+                    placeholder="مثلاً: تمرین کاتا پینان سونو ایچ و کار روی کیهون…"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--primary btn--block btn--lg" id="copyAttendance" type="button">
+            📋 کپی گزارش حضور و غیاب
+          </button>
+        </div>
+        <div class="btn-row mt-sm">
+          <button class="btn btn--sm" id="saveBtn" type="button">💾 ذخیره در این مرورگر</button>
+          <button class="btn btn--sm" id="loadBtn" type="button">📂 بازخوانی ذخیره‌شده</button>
+          <button class="btn btn--sm" id="txtBtn" type="button">⬇️ دانلود فایل متنی</button>
+        </div>
+        <p class="hint" id="savedInfo"></p>
+      </div>
+
+      <a class="btn btn--ghost btn--block mt" href="panel_teacher.html">‹ بازگشت به پنل استاد</a>
+    </div>
+
+  </div>
+</main>
+
+<script src="data/students.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/attendance.js"></script>
+</body>
+</html>
